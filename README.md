@@ -10,7 +10,7 @@ Line up furniture and storage neatly: the placement preview snaps to a grid, and
 - Grid size from 10 to 100 cm, grid radius from 0.5 to 4 m.
 
 ## Requirements
-- [MISERY Mod Hub](https://github.com/SkillerDankOP/misery-mod-hub): subscribe and run its installer once. Settings are under Settings, then Mods.
+- [MISERY Mod Hub](https://steamcommunity.com/sharedfiles/filedetails/?id=3847015797): subscribe and run its installer once. Settings are under Settings, then Mods.
 
 ## Notes
 - Walls, floors and other parts that already snap to the game's building grid are left alone.
@@ -18,3 +18,6 @@ Line up furniture and storage neatly: the placement preview snaps to a grid, and
 
 ## Source and issues
 [github.com/SkillerDankOP/misery-placement-grid](https://github.com/SkillerDankOP/misery-placement-grid)
+
+## Steam Workshop
+[Placement Grid](https://steamcommunity.com/sharedfiles/filedetails/?id=3847015938)

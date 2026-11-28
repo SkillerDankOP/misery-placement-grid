@@ -6,6 +6,11 @@ Line up furniture and storage neatly: the placement preview snaps to a grid, and
 ## Features
 - **Snapping** to a grid aligned with the foundation or bunker floor under the preview, or with the world axes on open ground.
 - **Rotation snap** in 15, 45 or 90 degree steps. R rotates as usual.
+- **Edges on the grid**: the object's sides line up with grid lines, not just its center.
+- **Alignment guides**: when an edge or the center lines up with a nearby object's, the preview snaps into line and an amber guide shows it. Handy for rows of crates and furniture side by side.
+- **Wall and furniture snap**: within one grid step of a wall or another object, the preview slides flush against it.
+- **Rotation lock** (optional): turning the camera no longer turns the object; only R does. The last rotation carries over to the next placement.
+- **Footprint outline** on the floor under the preview.
 - **Visible grid** in the game's green hologram style, only while placing.
 - Grid size from 10 to 100 cm, grid radius from 0.5 to 4 m.
 

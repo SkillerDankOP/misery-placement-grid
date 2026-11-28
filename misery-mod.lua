@@ -1,8 +1,8 @@
 return {
     id = "MiseryGrid",
     name = "Placement Grid",
-    version = "1.0.0",
+    version = "1.1.0",
     entry = "Scripts/main.lua",
     requires = { "MiseryModHub" },
-    hub = "1.0.0",
+    hub = "1.1.0",
 }

@@ -3,6 +3,19 @@ local function log(message) print(TAG .. message .. "\n") end
 
 local settings = Hub.settings({
     title = "Placement grid",
+    translate = Hub.translate({
+        ru = {
+            ["Placement grid"] = "Сетка размещения",
+            ["Snap placement"] = "Привязка к сетке",
+            ["Grid size (cm)"] = "Шаг сетки (см)",
+            ["Rotation snap"] = "Шаг поворота",
+            ["15 degrees"] = "15 градусов",
+            ["45 degrees"] = "45 градусов",
+            ["90 degrees"] = "90 градусов",
+            ["Show grid"] = "Показывать сетку",
+            ["Grid radius (m)"] = "Радиус сетки (м)",
+        },
+    }),
     { key = "snap", label = "Snap placement", type = "toggle", default = true },
     { key = "grid_size", label = "Grid size (cm)", type = "number", min = 10, max = 100, step = 5, default = 25 },
     {
@@ -192,5 +205,11 @@ end
 LoopInGameThreadWithDelay(1000, function() pcall(hook) end)
 LoopInGameThreadWithDelay(100, function()
     if state.frameKey and os.clock() - state.lastSeen > 0.15 then pcall(hideLines) end
+end)
+Hub.onUnload(function()
+    for _, line in ipairs(state.lines) do
+        if valid(line) then pcall(function() line:K2_DestroyComponent(line) end) end
+    end
+    state.lines = {}
 end)
 log("START grid=" .. settings.grid_size .. " rotation=" .. settings.rotation_step)

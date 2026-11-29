@@ -1,6 +1,8 @@
 # Placement Grid
 Line up furniture and storage neatly: the placement preview snaps to a grid, and the grid is drawn around it.
 
+*These mods are new and still in active development, so bugs can slip through. If something breaks, a comment saying what happened (with your UE4SS.log, see the [troubleshooting guide](https://github.com/SkillerDankOP/misery-mod-hub/blob/main/docs/troubleshooting.md)) helps most. Replies can take a little while, thanks for your patience.*
+
 ![](media/grid.gif)
 
 ## Features

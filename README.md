@@ -1,7 +1,9 @@
-# Placement Grid
+![](media/banner-c60e13c63a.png)
+![](media/badges-en-be82892614.png)
+
 Line up furniture and storage neatly: the placement preview snaps to a grid, and the grid is drawn around it.
 
-*These mods are new and still in active development, so bugs can slip through. If something breaks, a comment saying what happened (with your UE4SS.log, see the [troubleshooting guide](https://github.com/SkillerDankOP/misery-mod-hub/blob/main/docs/troubleshooting.md)) helps most. Replies can take a little while, thanks for your patience.*
+> **Still in active development.** These mods are new, so bugs can slip through. If something breaks, a comment saying what happened (with your UE4SS.log, see the [troubleshooting guide](https://github.com/SkillerDankOP/misery-mod-hub/blob/main/docs/troubleshooting.md)) helps most. Replies can take a little while, thanks for your patience.
 
 ![](media/grid.gif)
 
@@ -23,8 +25,18 @@ Line up furniture and storage neatly: the placement preview snaps to a grid, and
 - Walls, floors and other parts that already snap to the game's building grid are left alone.
 - The placed object lands exactly where the snapped preview shows.
 
+## More Hub mods
+- [Storage Overhaul: Sort, Deposit, Base Overview](https://steamcommunity.com/sharedfiles/filedetails/?id=3847015855)
+- [UI Scale and Fonts](https://steamcommunity.com/sharedfiles/filedetails/?id=3847015899)
+- [Survival Info: Base Board, Alerts, Crops, Fuel](https://steamcommunity.com/sharedfiles/filedetails/?id=3847287835)
+- [Map and Compass: Large Map, Mini-map, Markers](https://steamcommunity.com/sharedfiles/filedetails/?id=3847362725)
+- [Chronicle: Run Journal and Survival Stats](https://steamcommunity.com/sharedfiles/filedetails/?id=3847981590)
+
 ## Source and issues
 [github.com/SkillerDankOP/misery-placement-grid](https://github.com/SkillerDankOP/misery-placement-grid)
 
 ## Steam Workshop
 [Placement Grid](https://steamcommunity.com/sharedfiles/filedetails/?id=3847015938)
+
+## Nexus Mods
+[Placement Grid](https://www.nexusmods.com/misery/mods/95)

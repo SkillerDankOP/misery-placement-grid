@@ -64,7 +64,7 @@ local function try(fn)
 end
 
 local state = {
-    hooked = false, pools = { grid = {}, outline = {}, guides = {} }, owner = nil, keys = {}, lastSeen = -100, buildPart = nil,
+    hooked = {}, pools = { grid = {}, outline = {}, guides = {} }, owner = nil, keys = {}, lastSeen = -100, buildPart = nil,
     session = nil, lastYaw = nil, wall = nil, neighbors = nil, footprints = {},
 }
 
@@ -228,7 +228,7 @@ local function footprint(actor, budget)
     end
     budget.left = budget.left - 1
     local box = meshBounds(actor, yaw)
-    local entry = { X = spot.X, Y = spot.Y, yaw = yaw }
+    local entry = { X = spot.X, Y = spot.Y, yaw = yaw, actor = actor }
     if box and box.maxX - box.minX <= GUIDE_MAX_SIZE and box.maxY - box.minY <= GUIDE_MAX_SIZE then
         entry.corners = {}
         for _, corner in ipairs({ { box.minX, box.minY }, { box.maxX, box.maxY } }) do
@@ -246,6 +246,9 @@ local function nearby(component, preview, spot)
     local kismet, class = StaticFindObject(KISMET), buildPartClass()
     local list = {}
     state.neighbors = { at = os.clock(), list = list }
+    for key, entry in pairs(state.footprints) do
+        if not valid(entry.actor) then state.footprints[key] = nil end
+    end
     if not valid(kismet) or not valid(class) then return list end
     local skip = { [address(preview) or 0] = true }
     local collision = try(function() return component.PreviewCollision end)
@@ -324,6 +327,9 @@ local function ensureLines(owner, name, count, material)
         state.owner, state.keys = owner, {}
     end
     local pool = state.pools[name]
+    for index = #pool, 1, -1 do
+        if not valid(pool[index]) then table.remove(pool, index) end
+    end
     local mesh = StaticFindObject(CUBE)
     if not valid(mesh) and type(LoadAsset) == "function" then mesh = try(function() return LoadAsset(CUBE) end) end
     local class = StaticFindObject(MESH_COMPONENT)
@@ -364,7 +370,9 @@ local function drawPool(component, name, key, count, place)
     if not pool then return end
     state.keys[name] = key
     for index, line in ipairs(pool) do
-        if index > count then
+        if not valid(line) then
+            state.keys[name] = nil
+        elseif index > count then
             pcall(function() line:SetVisibility(false, false) end)
         else
             place(index, line)
@@ -431,6 +439,8 @@ end
 local function snap(component)
     local preview = placing(component)
     if not preview then return end
+    local builder = try(function() return component.OwningCharacter end)
+    if not valid(builder) or try(function() return builder:IsLocallyControlled() end) ~= true then return end
     local spot = try(function() return preview:K2_GetActorLocation() end)
     local rotation = try(function() return preview:K2_GetActorRotation() end)
     local control = controlYaw(component)
@@ -499,30 +509,39 @@ local function snap(component)
     drawGuides(component, frame, guides, spot.Z)
 end
 
-local function hook()
-    if state.hooked then return true end
-    if not valid(StaticFindObject(COMPONENT .. ":PreviewLocation")) then return false end
-    local ok = true
-    for _, name in ipairs({ "GroundCheck", "PreviewLocation" }) do
-        ok = pcall(function()
-            RegisterHook(COMPONENT .. ":" .. name, function(context)
-                local started = os.clock()
-                local done, problem = pcall(snap, context:get())
-                local spent = (os.clock() - started) * 1000
-                if spent >= 4 and os.clock() - (state.slowAt or -100) > 1 then
-                    state.slowAt = os.clock()
-                    log(string.format("slow snap %.1fms", spent))
-                end
-                if not done and not state.reported then
-                    state.reported = true
-                    log("snap failed: " .. tostring(problem))
-                end
-            end)
-        end) and ok
+local HOOKS = { "GroundCheck", "PreviewLocation" }
+
+local function hooked()
+    for _, name in ipairs(HOOKS) do
+        if not state.hooked[name] then return false end
     end
-    state.hooked = ok
-    if ok then log("hooked placement preview") end
-    return ok
+    return true
+end
+
+local function hook()
+    if hooked() then return true end
+    if not valid(StaticFindObject(COMPONENT .. ":PreviewLocation")) then return false end
+    for _, name in ipairs(HOOKS) do
+        if not state.hooked[name] then
+            state.hooked[name] = pcall(function()
+                RegisterHook(COMPONENT .. ":" .. name, function(context)
+                    local started = os.clock()
+                    local done, problem = pcall(snap, context:get())
+                    local spent = (os.clock() - started) * 1000
+                    if spent >= 4 and os.clock() - (state.slowAt or -100) > 1 then
+                        state.slowAt = os.clock()
+                        log(string.format("slow snap %.1fms", spent))
+                    end
+                    if not done and not state.reported then
+                        state.reported = true
+                        log("snap failed: " .. tostring(problem))
+                    end
+                end)
+            end)
+            if state.hooked[name] then log("hooked " .. name) end
+        end
+    end
+    return hooked()
 end
 
 LoopInGameThreadWithDelay(1000, function() pcall(hook) end)

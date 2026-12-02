@@ -1,5 +1,5 @@
 ![](media/banner-c60e13c63a.png)
-![](media/badges-en-be82892614.png)
+![](media/badges-en-b810a2713c.png)
 
 Line up furniture and storage neatly: the placement preview snaps to a grid, and the grid is drawn around it.
 

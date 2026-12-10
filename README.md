@@ -1,4 +1,4 @@
-![](media/banner-c60e13c63a.png)
+![](media/banner-95454c8e6d.png)
 ![](media/badges-en-b810a2713c.png)
 
 Line up furniture and storage neatly: the placement preview snaps to a grid, and the grid is drawn around it.
@@ -31,6 +31,10 @@ Line up furniture and storage neatly: the placement preview snaps to a grid, and
 - [Survival Info: Base Board, Alerts, Crops, Fuel](https://steamcommunity.com/sharedfiles/filedetails/?id=3847287835)
 - [Map and Compass: Large Map, Mini-map, Markers](https://steamcommunity.com/sharedfiles/filedetails/?id=3847362725)
 - [Chronicle: Run Journal and Survival Stats](https://steamcommunity.com/sharedfiles/filedetails/?id=3847981590)
+- [Dev Tools: Inspector, Lua Console and Teleport for Modders](https://steamcommunity.com/sharedfiles/filedetails/?id=3853765158)
+- [Quick Use Wheel: Food, Drinks and Meds on a Key](https://steamcommunity.com/sharedfiles/filedetails/?id=3853765178)
+- [Survival Tuning: Needs Drain, Stack Size and Weapon Sway Sliders](https://steamcommunity.com/sharedfiles/filedetails/?id=3853765196)
+- [Zone Director: Distress Signals, Hunting Packs, Storm Fronts and Guarded Stashes](https://steamcommunity.com/sharedfiles/filedetails/?id=3853765212)
 
 ## Source and issues
 [github.com/SkillerDankOP/misery-placement-grid](https://github.com/SkillerDankOP/misery-placement-grid)

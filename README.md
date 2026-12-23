@@ -1,4 +1,4 @@
-![](media/banner-95454c8e6d.png)
+![](media/banner-224f1ed3f2.png)
 ![](media/badges-en-b810a2713c.png)
 
 Line up furniture and storage neatly: the placement preview snaps to a grid, and the grid is drawn around it.
@@ -35,6 +35,7 @@ Line up furniture and storage neatly: the placement preview snaps to a grid, and
 - [Quick Use Wheel: Food, Drinks and Meds on a Key](https://steamcommunity.com/sharedfiles/filedetails/?id=3853765178)
 - [Survival Tuning: Needs Drain, Stack Size and Weapon Sway Sliders](https://steamcommunity.com/sharedfiles/filedetails/?id=3853765196)
 - [Zone Director: Distress Signals, Hunting Packs, Storm Fronts and Guarded Stashes](https://steamcommunity.com/sharedfiles/filedetails/?id=3853765212)
+- [Ambience: Horror Sounds for Night, Storms, Bunkers and Emissions](https://steamcommunity.com/sharedfiles/filedetails/?id=3861469394)
 
 ## Source and issues
 [github.com/SkillerDankOP/misery-placement-grid](https://github.com/SkillerDankOP/misery-placement-grid)

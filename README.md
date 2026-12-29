@@ -1,5 +1,5 @@
-![](media/banner-224f1ed3f2.png)
-![](media/badges-en-b810a2713c.png)
+![](media/banner-14c1637ca9.png)
+![](media/badges-en-ff00fcf5b9.png)
 
 Line up furniture and storage neatly: the placement preview snaps to a grid, and the grid is drawn around it.
 
@@ -14,6 +14,7 @@ Line up furniture and storage neatly: the placement preview snaps to a grid, and
 - **Alignment guides**: when an edge or the center lines up with a nearby object's, the preview snaps into line and an amber guide shows it. Handy for rows of crates and furniture side by side.
 - **Wall and furniture snap**: within one grid step of a wall or another object, the preview slides flush against it.
 - **Rotation lock** (optional): turning the camera no longer turns the object; only R does. The last rotation carries over to the next placement.
+- **Pause key**: press G while placing to turn snapping off, and again to turn it back on. You can change the key in the settings.
 - **Footprint outline** on the floor under the preview.
 - **Visible grid** in the game's green hologram style, only while placing.
 - Grid size from 10 to 100 cm, grid radius from 0.5 to 4 m.
@@ -23,6 +24,7 @@ Line up furniture and storage neatly: the placement preview snaps to a grid, and
 
 ## Notes
 - Walls, floors and other parts that already snap to the game's building grid are left alone.
+- Posters, wall cabinets and other pieces that hang on a wall go exactly where the game puts them, without the grid.
 - The placed object lands exactly where the snapped preview shows.
 
 ## More Hub mods

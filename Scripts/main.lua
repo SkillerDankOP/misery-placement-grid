@@ -1,28 +1,34 @@
 local TAG = "[MiseryGrid] "
 local function log(message) print(TAG .. message .. "\n") end
 
+local T = Hub.translate({
+    ru = {
+        ["Placement grid"] = "Сетка размещения",
+        ["Snap placement"] = "Привязка к сетке",
+        ["Pause snapping while placing"] = "Пауза привязки при размещении",
+        ["Snapping paused"] = "Привязка на паузе",
+        ["Snapping on"] = "Привязка включена",
+        ["Grid size (cm)"] = "Шаг сетки (см)",
+        ["Rotation snap"] = "Шаг поворота",
+        ["15 degrees"] = "15 градусов",
+        ["45 degrees"] = "45 градусов",
+        ["90 degrees"] = "90 градусов",
+        ["Show grid"] = "Показывать сетку",
+        ["Grid radius (m)"] = "Радиус сетки (м)",
+        ["Align edges to grid"] = "Края по сетке",
+        ["Snap to walls and furniture"] = "Прижимать к стенам и мебели",
+        ["Alignment guides"] = "Направляющие выравнивания",
+        ["Lock rotation to the R key"] = "Поворот только клавишей R",
+        ["Keep last rotation"] = "Запоминать поворот",
+        ["Show footprint"] = "Показывать контур",
+    },
+})
+
 local settings = Hub.settings({
     title = "Placement grid",
-    translate = Hub.translate({
-        ru = {
-            ["Placement grid"] = "Сетка размещения",
-            ["Snap placement"] = "Привязка к сетке",
-            ["Grid size (cm)"] = "Шаг сетки (см)",
-            ["Rotation snap"] = "Шаг поворота",
-            ["15 degrees"] = "15 градусов",
-            ["45 degrees"] = "45 градусов",
-            ["90 degrees"] = "90 градусов",
-            ["Show grid"] = "Показывать сетку",
-            ["Grid radius (m)"] = "Радиус сетки (м)",
-            ["Align edges to grid"] = "Края по сетке",
-            ["Snap to walls and furniture"] = "Прижимать к стенам и мебели",
-            ["Alignment guides"] = "Направляющие выравнивания",
-            ["Lock rotation to the R key"] = "Поворот только клавишей R",
-            ["Keep last rotation"] = "Запоминать поворот",
-            ["Show footprint"] = "Показывать контур",
-        },
-    }),
+    translate = T,
     { key = "snap", label = "Snap placement", type = "toggle", default = true },
+    { key = "pauseKey", label = "Pause snapping while placing", type = "keybind", default = "G" },
     { key = "grid_size", label = "Grid size (cm)", type = "number", min = 10, max = 100, step = 5, default = 25 },
     {
         key = "rotation_step", label = "Rotation snap", type = "choice", default = "45",
@@ -46,7 +52,7 @@ local KISMET = "/Script/Engine.Default__KismetSystemLibrary"
 local LINE_WIDTH, LINE_HEIGHT, LIFT, OUTLINE_WIDTH = 1.2, 0.4, 0.6, 2.4
 local SESSION_GAP, CLEARANCE, TRACE_CHANNEL = 0.5, 0.5, 0
 local GUIDE_RADIUS, GUIDE_SNAP, GUIDE_RESCAN, GUIDE_OVERHANG, GUIDE_MAX_SIZE, ALIGNED = 400, 8, 1, 20, 400, 1
-local GUIDE_BUDGET = 4
+local GUIDE_BUDGET, UPRIGHT, PLACING_GAP = 4, 0.7, 0.3
 local NO_COLOR = { R = 0, G = 0, B = 0, A = 0 }
 local TINTS = { guides = { R = 0.4, G = 0.22, B = 0.02, A = 1 } }
 local OBJECT_TYPES = {}
@@ -65,7 +71,7 @@ end
 
 local state = {
     hooked = {}, pools = { grid = {}, outline = {}, guides = {} }, owner = nil, keys = {}, lastSeen = -100, buildPart = nil,
-    session = nil, lastYaw = nil, wall = nil, neighbors = nil, footprints = {},
+    session = nil, lastYaw = nil, wall = nil, neighbors = nil, footprints = {}, placingAt = -100, paused = false,
 }
 
 local function buildPartClass()
@@ -436,6 +442,12 @@ local function guideSpan(guide, low, high, otherLow, otherHigh, across)
     }
 end
 
+-- WHY: the game turns wall pieces to face the surface they hang on and puts them exactly at the hit point, so a
+-- grid step or yaw change pushes them into the wall; floor and ceiling pieces stay upright and still snap.
+local function onWall(rotation)
+    return math.abs(math.cos(math.rad(rotation.Pitch)) * math.cos(math.rad(rotation.Roll))) < UPRIGHT
+end
+
 local function snap(component)
     local preview = placing(component)
     if not preview then return end
@@ -445,6 +457,8 @@ local function snap(component)
     local rotation = try(function() return preview:K2_GetActorRotation() end)
     local control = controlYaw(component)
     if not spot or not rotation or not control then return end
+    state.placingAt = os.clock()
+    if state.paused or onWall(rotation) then return end
     local session = startSession(preview, rotation.Yaw, control)
     state.lastSeen = os.clock()
     local applied = session.applied
@@ -543,6 +557,13 @@ local function hook()
     end
     return hooked()
 end
+
+settings.onPress("pauseKey", function()
+    if os.clock() - state.placingAt > PLACING_GAP then return end
+    state.paused = not state.paused
+    if state.paused then hideLines() end
+    Hub.notify(T(state.paused and "Snapping paused" or "Snapping on"))
+end)
 
 LoopInGameThreadWithDelay(1000, function() pcall(hook) end)
 LoopInGameThreadWithDelay(100, function()

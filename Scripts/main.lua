@@ -442,8 +442,6 @@ local function guideSpan(guide, low, high, otherLow, otherHigh, across)
     }
 end
 
--- WHY: the game turns wall pieces to face the surface they hang on and puts them exactly at the hit point, so a
--- grid step or yaw change pushes them into the wall; floor and ceiling pieces stay upright and still snap.
 local function onWall(rotation)
     return math.abs(math.cos(math.rad(rotation.Pitch)) * math.cos(math.rad(rotation.Roll))) < UPRIGHT
 end

@@ -58,11 +58,7 @@ local TINTS = { guides = { R = 0.4, G = 0.22, B = 0.02, A = 1 } }
 local OBJECT_TYPES = {}
 for index = 0, 15 do OBJECT_TYPES[#OBJECT_TYPES + 1] = index end
 
-local function valid(object)
-    if object == nil then return false end
-    local ok, result = pcall(function() return object:IsValid() end)
-    return ok and result == true
-end
+local valid = Hub.ui.valid
 
 local function try(fn)
     local ok, result = pcall(fn)
